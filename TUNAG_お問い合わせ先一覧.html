@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUNAG お問い合わせ窓口一覧</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tunag-teal: #00a896;
+            --tunag-teal-dark: #007d70;
+            --tunag-teal-light: #e6f7f5;
+            --bg: #f0f4f3;
+            --card-bg: #ffffff;
+            --text: #1a2e2c;
+            --text-sub: #6b8280;
+            --shadow: 0 2px 12px rgba(0,168,150,0.10);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 0 0 40px;
+        }
+
+        /* ─── Hero Header ─── */
+        .hero {
+            background: linear-gradient(135deg, var(--tunag-teal) 0%, var(--tunag-teal-dark) 100%);
+            padding: 32px 20px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 180px; height: 180px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -30px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+        .hero-sub {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.8rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* ─── Body Container ─── */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 24px 16px 0;
+        }
+
+        /* ─── Section Block ─── */
+        .section { margin-bottom: 28px; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .section-icon {
+            width: 32px; height: 32px;
+            background: var(--tunag-teal);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .section-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .section-desc {
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+
+        /* ─── Cards ─── */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            box-shadow: var(--shadow);
+            border-left: 3px solid var(--tunag-teal);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .card-notel { border-left-color: #b0c9c6; }
+
+        .card-role {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            margin-bottom: 3px;
+        }
+        .card-role-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+        .cat-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px; height: 20px;
+            background: var(--tunag-teal);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .card-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--tunag-teal-light);
+            color: var(--tunag-teal-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 24px;
+            white-space: nowrap;
+            border: 1.5px solid rgba(0,168,150,0.20);
+            flex-shrink: 0;
+        }
+        .tel-btn:active { background: var(--tunag-teal); color: white; }
+
+        /* ─── Divider ─── */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,168,150,0.2), transparent);
+            margin: 4px 0 22px;
+        }
+
+        /* ─── Email CTA ─── */
+        .email-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            border: 2px solid var(--tunag-teal);
+            color: var(--tunag-teal);
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin: 28px 0 10px;
+            box-shadow: var(--shadow);
+        }
+        .email-cta:active { background: var(--tunag-teal); color: white; }
+
+        /* ─── Footer ─── */
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #aab8b6;
+            margin-top: 32px;
+            padding: 16px 0 8px;
+            border-top: 1px solid rgba(0,168,150,0.12);
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-title">TUNAG お問い合わせ窓口</div>
+    <div class="hero-sub">株式会社バイク王＆カンパニー　TUNAG運用窓口</div>
+</div>
+
+<div class="container">
+
+    <!-- 総合・投稿 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon">🏢</div>
+            <div class="section-label">総合・投稿に関するお問い合わせ</div>
+        </div>
+        <div class="section-desc">システムの管理全般や、日々の投稿に関するご相談はこちらの窓口までお願いいたします。</div>
+
+        <div class="card card-notel">
+            <div>
+                <div class="card-role">管理全般窓口</div>
+                <div class="card-name">教育研修Ｔ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role">TUNAG投稿等の窓口</div>
+                <div class="card-name">田中勘二 MGR</div>
+            </div>
+            <a href="tel:09093338271" class="tel-btn">📞 090-9333-8271</a>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- カテゴリ別 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon">🎯</div>
+            <div class="section-label">各種カテゴリ別 お問い合わせ窓口</div>
+        </div>
+        <div class="section-desc">評価や業績、技術など、特定のカテゴリに関連するご相談は、以下の各担当者までご連絡をお願いいたします。</div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">1</span><span class="card-role">顧客評価関連窓口</span></div>
+                <div class="card-name">内藤彰紀 SL</div>
+            </div>
+            <a href="tel:08058845781" class="tel-btn">📞 080-5884-5781</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">2</span><span class="card-role">協働・感謝関連窓口</span></div>
+                <div class="card-name">宮﨑大輔 MGR</div>
+            </div>
+            <a href="tel:07022663256" class="tel-btn">📞 070-2266-3256</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">3</span><span class="card-role">技術関連窓口</span></div>
+                <div class="card-name">中村卓也 SL</div>
+            </div>
+            <a href="tel:07088172599" class="tel-btn">📞 070-8817-2599</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">4</span><span class="card-role">業績関連窓口</span></div>
+                <div class="card-name">露口尚寛 MGR</div>
+            </div>
+            <a href="tel:08058845801" class="tel-btn">📞 080-5884-5801</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">4</span><span class="card-role">業績関連窓口</span></div>
+                <div class="card-name">柴田佳奈 SL</div>
+            </div>
+            <a href="tel:08068187884" class="tel-btn">📞 080-6818-7884</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-role-row"><span class="cat-badge">5</span><span class="card-role">人事育成関連窓口</span></div>
+                <div class="card-name">高橋好子 L</div>
+            </div>
+            <a href="tel:08058845782" class="tel-btn">📞 080-5884-5782</a>
+        </div>
+    </div>
+
+    <a href="https://tunag.jp/inquiry" class="email-cta">
+        ✉️ メールでのお問い合わせはこちら
+    </a>
+
+    <div class="footer">
+        株式会社バイク王＆カンパニー　TUNAG運用窓口
+    </div>
+
+</div>
+</body>
+</html>
